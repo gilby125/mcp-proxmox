@@ -227,49 +227,26 @@ object. Add the server with an absolute path to `index.js`:
 }
 ```
 
-This repository includes two GitHub Copilot CLI configuration templates:
-
-- [Host](.copilot/host/mcp-config.json): runs Node.js directly. Run `npm install`
-  first and replace `/path/to/mcp-proxmox/index.js` with the absolute path to
-  this checkout's `index.js`.
-- [Docker](.copilot/docker/mcp-config.json): runs `mcp-proxmox:latest` over
-  stdio and forwards all nine Proxmox environment variables. Build the image
-  first with `docker build -t mcp-proxmox:latest .`.
-
-Both templates include all supported environment variables. For a persistent
-setup, merge the selected `proxmox` entry into `mcpServers` in
-`~/.copilot/mcp-config.json`, preserving any other configured servers.
-Fill in the template's `env` values locally, or remove the placeholder entries
-to inherit those values from the client's environment. Do not commit real
-credentials.
-
-From the repository root, load **one** template for a Copilot CLI session:
-
-```bash
-# Host
-copilot --additional-mcp-config @.copilot/host/mcp-config.json
-
-# Docker (alternative)
-copilot --additional-mcp-config @.copilot/docker/mcp-config.json
-```
-
-> Note: These nested templates are not loaded automatically.
-
 #### Copilot in VS Code
 
-This repository includes two templates:
+Add a `servers` entry in `.vscode/mcp.json` (for this workspace) or via
+**MCP: Open User Configuration** (for all workspaces, using an absolute path to
+`index.js`):
 
-- [Host](.vscode/host/mcp.json): runs `${workspaceFolder}/index.js`. Run
-  `npm install` first.
-- [Docker](.vscode/docker/mcp.json): runs `mcp-proxmox:latest` and forwards all
-  nine Proxmox environment variables. Build the image first.
+```json
+{
+  "servers": {
+    "proxmox": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${workspaceFolder}/index.js"]
+    }
+  }
+}
+```
 
-For this workspace, copy **one** template to `.vscode/mcp.json`. For all
-workspaces, run **MCP: Open User Configuration** and merge the template's
-`proxmox` entry into `servers`; for the host template, replace
-`${workspaceFolder}/index.js` with an absolute path. Then enable `proxmox` in
-Copilot Chat's Agent mode tools picker. Use **MCP: List Servers** to start the
-server and inspect startup errors.
+Then enable `proxmox` in Copilot Chat's Agent mode tools picker. Use
+**MCP: List Servers** to start the server and inspect startup errors.
 
 Neither client configuration needs to contain credentials. Set them as
 described in [Provide credentials](#provide-credentials), or in the client's

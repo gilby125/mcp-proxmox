@@ -29,9 +29,7 @@ ENV/
 
 # IDE
 .idea/
-.vscode/*
-!.vscode/host/
-!.vscode/docker/
+.vscode/
 *.swp
 *.swo
 .project
